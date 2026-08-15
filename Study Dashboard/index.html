@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Study Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div>
+            <h1>📚 Study Dashboard</h1>
+            <p id="date"></p>
+        </div>
+
+        <button id="themeBtn" class="theme-btn">
+            🌙
+        </button>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="container">
+
+
+        <!-- ================= WELCOME ================= -->
+
+        <section class="welcome">
+
+            <div>
+                <h2>Keep learning, keep growing! 🚀</h2>
+
+                <p>
+                    Stay focused and complete your study goals today.
+                </p>
+            </div>
+
+            <div class="streak">
+                🔥
+                <span id="streak">7</span>
+                Day Streak
+            </div>
+
+        </section>
+
+
+        <!-- ================= STATS ================= -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">📖</div>
+
+                <div>
+                    <p>Total Subjects</p>
+                    <h2>4</h2>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+
+                <div>
+                    <p>Completed Tasks</p>
+                    <h2 id="completedCount">0</h2>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon">📝</div>
+
+                <div>
+                    <p>Total Tasks</p>
+                    <h2 id="taskCount">0</h2>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon">📈</div>
+
+                <div>
+                    <p>Progress</p>
+                    <h2 id="progressText">0%</h2>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ================= GRID ================= -->
+
+        <div class="dashboard-grid">
+
+
+            <!-- ================= SUBJECTS ================= -->
+
+            <section class="card subjects-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>📚 My Subjects</h2>
+                        <p>Track your learning progress</p>
+                    </div>
+
+                </div>
+
+
+                <div class="subjects">
+
+
+                    <div class="subject">
+
+                        <div class="subject-top">
+                            <span>💻</span>
+
+                            <div>
+                                <h3>Web Development</h3>
+                                <p>HTML • CSS • JavaScript</p>
+                            </div>
+
+                            <strong>80%</strong>
+                        </div>
+
+                        <div class="progress">
+                            <div style="width:80%"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="subject">
+
+                        <div class="subject-top">
+                            <span>🧮</span>
+
+                            <div>
+                                <h3>Mathematics</h3>
+                                <p>Algebra • Geometry</p>
+                            </div>
+
+                            <strong>65%</strong>
+                        </div>
+
+                        <div class="progress">
+                            <div style="width:65%"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="subject">
+
+                        <div class="subject-top">
+                            <span>🔬</span>
+
+                            <div>
+                                <h3>Science</h3>
+                                <p>Physics • Chemistry</p>
+                            </div>
+
+                            <strong>55%</strong>
+                        </div>
+
+                        <div class="progress">
+                            <div style="width:55%"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="subject">
+
+                        <div class="subject-top">
+                            <span>🌎</span>
+
+                            <div>
+                                <h3>English</h3>
+                                <p>Grammar • Writing</p>
+                            </div>
+
+                            <strong>75%</strong>
+                        </div>
+
+                        <div class="progress">
+                            <div style="width:75%"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= TIMER ================= -->
+
+            <section class="card timer-card">
+
+                <h2>⏱️ Study Timer</h2>
+
+                <p>Focus for 25 minutes</p>
+
+                <div id="timer">
+                    25:00
+                </div>
+
+                <div class="timer-buttons">
+
+                    <button id="startBtn">
+                        ▶ Start
+                    </button>
+
+                    <button id="pauseBtn">
+                        ⏸ Pause
+                    </button>
+
+                    <button id="resetBtn">
+                        ↻ Reset
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= TASKS ================= -->
+
+            <section class="card tasks-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>📝 Today's Tasks</h2>
+                        <p>Complete your study goals</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Add Task -->
+
+                <div class="add-task">
+
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="Enter a new task..."
+                    >
+
+                    <button id="addTaskBtn">
+                        + Add
+                    </button>
+
+                </div>
+
+
+                <!-- Task List -->
+
+                <ul id="taskList"></ul>
+
+            </section>
+
+
+            <!-- ================= DAILY GOAL ================= -->
+
+            <section class="card goal-card">
+
+                <h2>🎯 Daily Goal</h2>
+
+                <p>
+                    Complete your tasks to reach today's goal.
+                </p>
+
+
+                <div class="goal-circle">
+
+                    <div>
+                        <span id="goalPercent">
+                            0%
+                        </span>
+
+                        <small>
+                            Completed
+                        </small>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <script src="app.js"></script>
+
+</body>
+</html>
